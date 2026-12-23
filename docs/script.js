@@ -1,4 +1,9 @@
+
 const STORAGE_KEY = "gradepoint_calculation_history";
+
+// Credit limits
+const MAX_SUBJECT_CREDITS = 10;
+const MAX_SEMESTER_CREDITS = 60;
 
 let history = loadHistory();
 
@@ -61,7 +66,8 @@ function addSubjectRow(name = "", credits = "", grade = "") {
         <input type="text" class="subject-name"
             placeholder="Subject name" maxlength="60">
         <input type="number" class="subject-credit"
-            placeholder="Credits" min="0.01" step="any">
+            placeholder="Credits" min="0.01"
+            max="${MAX_SUBJECT_CREDITS}" step="any">
         <input type="number" class="subject-grade"
             placeholder="0–10" min="0" max="10" step="any">
         <button type="button" class="remove-button"
@@ -75,6 +81,7 @@ function addSubjectRow(name = "", credits = "", grade = "") {
     document.getElementById("subjectRows").appendChild(row);
 }
 
+// Create semester row
 function addSemesterRow(number, sgpa = "", credits = "") {
     const row = document.createElement("div");
     row.className = "entry-row";
@@ -85,7 +92,8 @@ function addSemesterRow(number, sgpa = "", credits = "") {
         <input type="number" class="semester-sgpa"
             placeholder="0–10" min="0" max="10" step="any">
         <input type="number" class="semester-credit"
-            placeholder="Credits" min="0.01" step="any">
+            placeholder="Credits" min="0.01"
+            max="${MAX_SEMESTER_CREDITS}" step="any">
         <button type="button" class="remove-button"
             aria-label="Remove semester">×</button>
     `;
@@ -142,7 +150,9 @@ function validNumber(input, label, minimum, maximum = Infinity) {
         value < minimum ||
         value > maximum
     ) {
-        throw new Error(`${label} must be between ${minimum} and ${maximum}.`);
+        throw new Error(
+            `${label} must be between ${minimum} and ${maximum}.`
+        );
     }
 
     return value;
@@ -160,7 +170,8 @@ document.getElementById("calculateSGPA").addEventListener("click", () => {
             const credits = validNumber(
                 row.querySelector(".subject-credit"),
                 `Subject ${index + 1} credits`,
-                0.01
+                0.01,
+                MAX_SUBJECT_CREDITS
             );
 
             const grade = validNumber(
@@ -211,7 +222,8 @@ document.getElementById("calculateCGPA").addEventListener("click", () => {
             const credits = validNumber(
                 row.querySelector(".semester-credit"),
                 `Semester ${index + 1} credits`,
-                0.01
+                0.01,
+                MAX_SEMESTER_CREDITS
             );
 
             totalCredits += credits;
@@ -263,8 +275,10 @@ function renderHistory() {
     body.innerHTML = "";
 
     document.getElementById("historyCount").textContent = history.length;
+
     document.getElementById("historySGPA").textContent =
         history.filter(item => item.type === "SGPA").length;
+
     document.getElementById("historyCGPA").textContent =
         history.filter(item => item.type === "CGPA").length;
 
