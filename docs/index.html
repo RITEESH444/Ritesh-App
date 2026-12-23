@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your SGPA and CGPA easily with calculation history.">
+    <title>GradePoint | SGPA & CGPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+            <h1>GradePoint</h1>
+            <p>Academic Performance Calculator</p>
+        </div>
+    </div>
+    <span class="version">WEB EDITION 1.0</span>
+</header>
+
+<main class="container">
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">STUDENT TOOLKIT</p>
+            <h2>Calculate your academic performance.</h2>
+            <p class="subtitle">Simple, accurate and easy-to-use SGPA and CGPA calculations.</p>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="sgpa">SGPA Calculator</button>
+        <button class="tab" data-tab="cgpa">CGPA Calculator</button>
+        <button class="tab" data-tab="history">History</button>
+    </nav>
+
+    <section class="panel active" id="sgpa">
+        <div class="section-heading">
+            <div>
+                <h2>SGPA Calculator</h2>
+                <p>Enter your subjects, credits and grade points.</p>
+            </div>
+            <span class="tag">SEMESTER</span>
+        </div>
+
+        <div class="table-head">
+            <span>Subject</span>
+            <span>Credits</span>
+            <span>Grade Point</span>
+            <span></span>
+        </div>
+
+        <div id="subjectRows"></div>
+
+        <button class="add-button" id="addSubject">+ Add Subject</button>
+
+        <div class="actions">
+            <button class="secondary-button" id="resetSGPA">Reset</button>
+            <button class="primary-button" id="calculateSGPA">Calculate SGPA</button>
+        </div>
+
+        <div class="result hidden" id="sgpaResult" aria-live="polite">
+            <p class="result-label">YOUR SGPA</p>
+            <div class="result-value" id="sgpaValue">0.00</div>
+            <div class="result-details">
+                <span>Total Credits: <strong id="sgpaCredits">0</strong></span>
+                <span>Total Points: <strong id="sgpaPoints">0</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="cgpa">
+        <div class="section-heading">
+            <div>
+                <h2>CGPA Calculator</h2>
+                <p>Enter your semester SGPA and corresponding credits.</p>
+            </div>
+            <span class="tag">CUMULATIVE</span>
+        </div>
+
+        <div class="table-head">
+            <span>Semester</span>
+            <span>SGPA</span>
+            <span>Credits</span>
+            <span></span>
+        </div>
+
+        <div id="semesterRows"></div>
+
+        <button class="add-button" id="addSemester">+ Add Semester</button>
+
+        <div class="actions">
+            <button class="secondary-button" id="resetCGPA">Reset</button>
+            <button class="primary-button" id="calculateCGPA">Calculate CGPA</button>
+        </div>
+
+        <div class="result hidden" id="cgpaResult" aria-live="polite">
+            <p class="result-label">YOUR CGPA</p>
+            <div class="result-value" id="cgpaValue">0.00</div>
+            <div class="result-details">
+                <span>Total Credits: <strong id="cgpaCredits">0</strong></span>
+                <span>Total Points: <strong id="cgpaPoints">0</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="history">
+        <div class="section-heading">
+            <div>
+                <h2>Calculation History</h2>
+                <p>Your saved calculations, available whenever you return.</p>
+            </div>
+            <button class="secondary-button" id="refreshHistory">Refresh</button>
+        </div>
+
+        <div class="history-summary">
+            <div>
+                <span>Total Calculations</span>
+                <strong id="historyCount">0</strong>
+            </div>
+            <div>
+                <span>SGPA Calculations</span>
+                <strong id="historySGPA">0</strong>
+            </div>
+            <div>
+                <span>CGPA Calculations</span>
+                <strong id="historyCGPA">0</strong>
+            </div>
+        </div>
+
+        <div class="history-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Result</th>
+                        <th>Credits</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+
+        <p class="empty-history" id="emptyHistory">No calculations saved yet.</p>
+
+        <div class="actions">
+            <button class="danger-button" id="clearHistory">Clear History</button>
+        </div>
+    </section>
+
+    <section class="formula-card">
+        <h3>Calculation formulas</h3>
+        <p><strong>SGPA</strong> = Σ (Credits × Grade Points) ÷ Total Credits</p>
+        <p><strong>CGPA</strong> = Σ (Semester SGPA × Semester Credits) ÷ Total Credits</p>
+    </section>
+</main>
+
+<footer>
+    <p>Developed by <strong>Ritesh Yadav</strong> · Ritesh App Portfolio</p>
+    <p>GradePoint Web Edition 1.0</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
