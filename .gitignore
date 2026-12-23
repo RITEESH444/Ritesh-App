@@ -1,0 +1,15 @@
+﻿# PyInstaller files
+build/
+dist/
+*.spec.bak
+
+# Local calculation history
+calculation_history.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
