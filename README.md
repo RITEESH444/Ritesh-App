@@ -95,6 +95,24 @@ Repository: https://github.com/RITEESH444/Ritesh-App
 
 ## Project Status
 
-Version 4.0 — Completed
+Version 4.0 — Desktop Edition Completed | Web Edition Live
 
 This project was developed as part of the Ritesh App project portfolio.
+
+## 🌐 Live Web Application
+
+**GradePoint — SGPA & CGPA Calculator**
+
+Try the live web version here:
+
+👉 https://riteesh444.github.io/Ritesh-App/
+
+### Web Features
+- SGPA Calculator
+- CGPA Calculator
+- Calculation History
+- Responsive design for desktop and mobile
+- Browser-based history storage
+
+### Technologies
+HTML, CSS, JavaScript, Browser Local Storage, GitHub Pages.
