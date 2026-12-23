@@ -1,31 +1,42 @@
 # CGPA and SGPA Calculator
 
-A desktop application built with Python and Tkinter to calculate Semester Grade Point Average (SGPA) and Cumulative Grade Point Average (CGPA). It also maintains calculation history for future reference.
+A student-focused application developed as part of the Ritesh App portfolio. It provides tools to calculate Semester Grade Point Average (SGPA) and Cumulative Grade Point Average (CGPA), with calculation history.
+
+The project includes a Python desktop edition and a responsive web edition called **GradePoint**.
 
 ## Features
 
 - **SGPA Calculator:** Calculate SGPA using subject credits and grade points.
 - **CGPA Calculator:** Calculate CGPA using semester SGPA and total credits.
-- **Calculation History:** Automatically saves SGPA and CGPA calculations.
-- **History Management:** View, refresh, and clear calculation history.
-- **Input Validation:** Handles invalid inputs and checks grade point values.
-- **Dynamic Entries:** Add or remove subjects and semesters as required.
-- **Persistent Storage:** Calculation history remains available after closing and reopening the application.
-- **Desktop Interface:** Simple graphical interface with separate SGPA, CGPA, and History tabs.
+- **Calculation History:** View previous SGPA and CGPA calculations.
+- **History Management:** Refresh and clear calculation history.
+- **Input Validation:** Checks inputs and validates grade point values.
+- **Dynamic Entries:** Add or remove subjects and semesters.
+- **Persistent Storage:** Saves calculation history for future reference.
+- **Responsive Web Interface:** Access the web application on desktop and mobile devices.
 
 ## Technologies Used
 
+### Python Edition
 - Python
 - Tkinter
 - JSON
-- PyInstaller
-- Git and GitHub
 
-## How to Run
+### Web Edition
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+- GitHub Pages
 
-### Option 1: Run using Python (Recommended)
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
 
-1. Install Python on your Windows computer.
+## How to Run the Python Edition
+
+1. Install Python on your computer.
 2. Download or clone this repository.
 3. Open the project folder in VS Code or PowerShell.
 4. Run:
@@ -34,15 +45,38 @@ A desktop application built with Python and Tkinter to calculate Semester Grade 
 python main.py
 ```
 
-### Option 2: Standalone Executable
+## 🌐 Live Web Application
 
-A Windows executable is available in the `dist` folder:
+**GradePoint — SGPA & CGPA Calculator**
 
-`CGPA_SGPA_Calculator.exe`
+Access the application:
 
-**Note:** The executable is currently unsigned. Windows Smart App Control may block it. Keep Windows security enabled. Use the Python version if Windows blocks the executable.
+**https://riteesh444.github.io/Ritesh-App/**
+
+### Web Features
+- SGPA Calculator
+- CGPA Calculator
+- Calculation History
+- Add and remove subjects or semesters
+- Input validation
+- Responsive desktop and mobile layout
+- Browser-based history storage
+
+The web application runs directly in a browser without requiring Python installation.
+
+## Calculation Formulas
+
+### SGPA
+
+SGPA = Sum of (Credits × Grade Points) / Total Credits
+
+### CGPA
+
+CGPA = Sum of (Semester SGPA × Semester Credits) / Total Credits
 
 ## Calculation History Storage
+
+### Python Edition
 
 Calculation history is stored locally at:
 
@@ -50,69 +84,43 @@ Calculation history is stored locally at:
 %LOCALAPPDATA%\RiteshApp\CGPA_SGPA_Calculator\calculation_history.json
 ```
 
-The application automatically creates the required directory and saves calculation records there.
+### Web Edition
 
-History includes:
-- Date and time
-- Calculation type
-- Calculated SGPA or CGPA
-- Total credits
-- Total grade points
+Calculation history is stored in the browser's Local Storage. It remains available in the same browser unless the stored site data is cleared.
 
 ## Project Structure
 
 ```text
 CGPA and SGPA Calculator/
 │
+├── docs/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
 ├── main.py
 ├── README.md
-├── PROJECT-INFO.txt.docx
-├── calculation_history.json
-├── dist/
-│   └── CGPA_SGPA_Calculator.exe
-└── build/
+├── .gitignore
+└── CGPA_SGPA_Calculator.spec
 ```
-
-*Note: The history JSON file may be created in the application's data directory rather than the project folder. Build and distribution folders are generated during packaging.*
-
-## Formula
-
-**SGPA**
-
-SGPA = Sum of (Credits × Grade Points) / Total Credits
-
-**CGPA**
-
-CGPA = Sum of (Semester SGPA × Semester Credits) / Total Credits
 
 ## Developer
 
 **Ritesh Yadav**
 
-GitHub: https://github.com/RITEESH444
+GitHub Profile:  
+https://github.com/RITEESH444
 
-Repository: https://github.com/RITEESH444/Ritesh-App
+GitHub Repository:  
+https://github.com/RITEESH444/Ritesh-App
 
 ## Project Status
 
-Version 4.0 — Desktop Edition Completed | Web Edition Live
+**Version 4.0 — Python Edition and Web Edition**
 
-This project was developed as part of the Ritesh App project portfolio.
+- Python application: Completed
+- GradePoint web application: Live
+- GitHub repository: Published
+- GitHub Pages deployment: Active
 
-## 🌐 Live Web Application
-
-**GradePoint — SGPA & CGPA Calculator**
-
-Try the live web version here:
-
-👉 https://riteesh444.github.io/Ritesh-App/
-
-### Web Features
-- SGPA Calculator
-- CGPA Calculator
-- Calculation History
-- Responsive design for desktop and mobile
-- Browser-based history storage
-
-### Technologies
-HTML, CSS, JavaScript, Browser Local Storage, GitHub Pages.
+Developed as part of the **Ritesh App Project Portfolio**.
